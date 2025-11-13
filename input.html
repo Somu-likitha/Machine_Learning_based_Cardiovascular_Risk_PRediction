@@ -1,0 +1,18 @@
+{% extends "index.html" %}
+{% block content %}
+  <h2>Enter Patient Data</h2>
+  <form method="post">
+    <h3>Cleveland features</h3>
+    {% for f in clev_features %}
+      <label>{{ f }}</label><br>
+      <input name="{{ f }}" type="text" placeholder="Enter {{ f }}"><br>
+    {% endfor %}
+    <h3>Framingham features (optional; leave blank to reuse Cleveland inputs if names match)</h3>
+    {% for f in fram_features %}
+      <label>{{ f }}</label><br>
+      <input name="{{ f }}" type="text" placeholder="Enter {{ f }}"><br>
+    {% endfor %}
+    <br>
+    <button type="submit">Check Risk</button>
+  </form>
+{% endblock %}

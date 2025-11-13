@@ -1,0 +1,64 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="about-card">
+  <h2>About the Cardiovascular Disease Risk Prediction System</h2>
+  <p>
+    This web application predicts both <strong>current</strong> and <strong>future</strong> cardiovascular disease risk using two datasets:
+    the <strong>Cleveland Heart Disease dataset</strong> and the <strong>Framingham Heart Study dataset</strong>.
+  </p>
+
+  <p>
+    The system is built with a two-step machine learning workflow:
+  </p>
+  <ol>
+    <li>
+      <strong>Step 1 - Current Risk Prediction:</strong>  
+      Uses the <em>Cleveland dataset</em> to determine whether a person is currently at risk of heart disease based on factors like
+      chest pain type, resting blood pressure, cholesterol levels, and heart rate.
+    </li>
+    <li>
+      <strong>Step 2 - Future Risk Prediction:</strong>  
+      Uses the <em>Framingham dataset</em> to estimate a person’s risk of developing cardiovascular disease within the next 10 days.
+    </li>
+  </ol>
+
+  <hr>
+
+  <h3>Model Performance Visualizations</h3>
+  <p>The following plots were generated during model training and saved automatically by the system:</p>
+
+  <div class="img-section">
+    <h4>🩺 Cleveland Model ROC Curve</h4>
+    <img src="{{ url_for('static', filename='images/cleveland_roc.png') }}" alt="Cleveland ROC Curve" class="analysis-img">
+    <p>
+      The ROC (Receiver Operating Characteristic) curve shows how well the Cleveland model distinguishes between healthy and at-risk patients.
+      The higher the curve, the better the model's sensitivity and specificity.
+    </p>
+
+    <h4>📊 Cleveland Model Confusion Matrix</h4>
+    <img src="{{ url_for('static', filename='images/cleveland_confusion.png') }}" alt="Cleveland Confusion Matrix" class="analysis-img">
+    <p>
+      This matrix displays the counts of <strong>true positives</strong>, <strong>false positives</strong>, <strong>true negatives</strong>, and <strong>false negatives</strong>,
+      providing a clear picture of classification accuracy.
+    </p>
+
+    <h4>🩺 Framingham Model ROC Curve</h4>
+    <img src="{{ url_for('static', filename='images/framingham_roc.png') }}" alt="Framingham ROC Curve" class="analysis-img">
+    <p>
+      The ROC curve for the Framingham model highlights its ability to predict future heart disease risk accurately.
+    </p>
+
+    <h4>📊 Framingham Model Confusion Matrix</h4>
+    <img src="{{ url_for('static', filename='images/framingham_confusion.png') }}" alt="Framingham Confusion Matrix" class="analysis-img">
+    <p>
+      Displays how well the Framingham model classifies individuals into high or low risk categories for future cardiovascular events.
+    </p>
+  </div>
+
+  <!-- <hr>
+  <h3>Technical Summary</h3>
+  <pre>{{ summary | tojson(indent=2) }}</pre>
+
+  <a href="{{ url_for('cleveland_input') }}" class="btn">Back to Prediction</a> -->
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="form-card">
+  <h2>Create Patient Profile</h2>
+  <p>This is Step 1 - Cleveland Dataset</p>
+
+  <form method="post">
+    {% set clev_labels = {
+      "age": "Age (years)",
+      "sex": "Sex (1 = Male, 0 = Female)",
+      "cp": "Chest Pain Type (1–4)",
+      "trestbps": "Resting Blood Pressure (mm Hg)",
+      "chol": "Serum Cholesterol (mg/dl)",
+      "fbs": "Fasting Blood Sugar > 120 mg/dl (1 = True; 0 = False)",
+      "restecg": "Resting Electrocardiographic Results (0–2)",
+      "thalach": "Maximum Heart Rate Achieved",
+      "exang": "Exercise Induced Angina (1 = Yes; 0 = No)",
+      "oldpeak": "ST Depression Induced by Exercise",
+      "slope": "Slope of the Peak Exercise ST Segment (1–3)",
+      "ca": "Number of Major Vessels (0–3) Colored by Fluoroscopy",
+      "thal": "Thalassemia (3 = Normal; 6 = Fixed Defect; 7 = Reversible Defect)"
+    } %}
+
+    {% for f in clev_features %}
+      <label>{{ clev_labels.get(f, f) }}</label>
+      <input type="text" name="{{ f }}" placeholder="Enter {{ clev_labels.get(f, f) }}" required>
+    {% endfor %}
+
+    <button type="submit" class="btn">Predict Current Risk</button>
+  </form>
+</div>
+{% endblock %}
+

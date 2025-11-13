@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CVD Risk Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <nav>
+    {% if logged_in %}
+      <a href="{{ url_for('cleveland_input') }}">Predict</a> |
+      <a href="{{ url_for('about') }}">About</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Home</a>
+    {% endif %}
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <small>Project - Cardiovascular Risk Predictor</small>
+  </footer>
+</body>
+</html>

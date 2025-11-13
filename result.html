@@ -1,0 +1,18 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="result-card">
+  <h2>{{ status }}</h2>
+  <p>Prediction:
+    {% if clev_pred==1 %}
+      <strong style="color:red">At Risk</strong>
+    {% else %}
+      <strong style="color:green">Low Risk</strong>
+    {% endif %}
+  </p>
+  <p>Confidence: {{ '%.2f' | format(clev_proba*100) }}%</p>
+
+  {% if next_step %}
+  <a href="{{ url_for('framingham_input') }}" class="btn">Check Future Risk (10 days)</a>
+  {% endif %}
+</div>
+{% endblock %}

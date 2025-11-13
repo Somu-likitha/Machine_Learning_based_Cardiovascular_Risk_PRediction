@@ -1,0 +1,35 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="form-card">
+  <h2>Future Risk Prediction</h2>
+  <p>This is Step 2 - Framingham Dataset</p>
+
+  <form method="post">
+    {% set fram_labels = {
+      "male": "Sex (1 = Male; 0 = Female)",
+      "age": "Age (years)",
+      "education": "Education Level (1–4)",
+      "currentSmoker": "Currently Smokes (1 = Yes; 0 = No)",
+      "cigsPerDay": "Average Cigarettes per Day",
+      "BPMeds": "On Blood Pressure Medication (1 = Yes; 0 = No)",
+      "prevalentStroke": "History of Stroke (1 = Yes; 0 = No)",
+      "prevalentHyp": "Hypertension Present (1 = Yes; 0 = No)",
+      "diabetes": "Diabetes (1 = Yes; 0 = No)",
+      "totChol": "Total Cholesterol (mg/dl)",
+      "sysBP": "Systolic Blood Pressure (mm Hg)",
+      "diaBP": "Diastolic Blood Pressure (mm Hg)",
+      "BMI": "Body Mass Index (kg/m²)",
+      "heartRate": "Heart Rate (beats per minute)",
+      "glucose": "Glucose Level (mg/dl)",
+      "TenYearCHD": "10-Year Risk of Coronary Heart Disease (1 = Yes; 0 = No)"
+    } %}
+
+    {% for f in fram_features %}
+      <label>{{ fram_labels.get(f, f) }}</label>
+      <input type="text" name="{{ f }}" placeholder="Enter {{ fram_labels.get(f, f) }}">
+    {% endfor %}
+
+    <button type="submit" class="btn">Predict 10-Year Future Risk</button>
+  </form>
+</div>
+{% endblock %}

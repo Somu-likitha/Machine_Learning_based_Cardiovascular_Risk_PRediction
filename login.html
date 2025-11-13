@@ -1,0 +1,179 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <!-- Left Side with Full Image -->
+    <div class="login-left">
+      <img src="/static/images/login.jpg" alt="Login Illustration">
+    </div>
+
+    <!-- Right Side with Login Form -->
+    <div class="login-right">
+      <h2 class="title">To Predict  <span class="highlight">the Risk</span></h2>
+      <p class="subtitle">Sign in to application</p>
+
+      <form method="post" class="login-form">
+        <label for="username">Username</label>
+        <input name="username" id="username" type="text" placeholder="Enter username" required>
+
+        <label for="password">Password</label>
+        <input name="password" id="password" type="password" placeholder="Enter password" required>
+
+        <button type="submit" class="login-btn">Login</button>
+        
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0B1178;
+    margin: 0;
+    padding: 0;
+  }
+
+  .login-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .login-card {
+    display: flex;
+    width: 850px;
+    height: 520px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  /* Left Image Section */
+  .login-left {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    overflow: hidden;
+  }
+
+  .login-left img {
+    width: 100%;
+    height: 200%;
+    object-fit: contain; /* ✅ Ensures the full image is visible */
+    transform: scale(1.05); /* ✅ Slight zoom effect */
+    transition: transform 0.6s ease-in-out;
+  }
+
+  .login-left:hover img {
+    transform: scale(1.1); /* ✅ Gentle zoom on hover */
+  }
+
+  /* Right Login Section */
+  .login-right {
+    flex: 1;
+    padding: 50px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .title {
+    color: #2d2f31;
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .highlight {
+    color: #6c63ff;
+  }
+
+  .subtitle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .login-form label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .login-form input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+
+  .login-form input:focus {
+    border-color: #6c63ff;
+    box-shadow: 0 0 5px rgba(108, 99, 255, 0.2);
+    outline: none;
+  }
+
+  .login-btn {
+    width: 100%;
+    background: #6c63ff;
+    color: #fff;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .login-btn:hover {
+    background: #5852d6;
+  }
+
+  .footer-text {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #666;
+    text-align: center;
+  }
+
+  .footer-text a {
+    color: #6c63ff;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .footer-text a:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .login-card {
+      flex-direction: column;
+      width: 90%;
+      height: auto;
+    }
+
+    .login-left {
+      display: none;
+    }
+
+    .login-right {
+      padding: 40px 30px;
+    }
+  }
+</style>
+{% endblock %}
